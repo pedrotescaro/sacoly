@@ -1,0 +1,89 @@
+/* Mascote, barra de abas e o app dentro do telefone. */
+/* ---------- mascote ---------- */
+.sacola{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.sacola svg{display:block;width:100%;height:auto;overflow:visible}
+.alca{fill:none;stroke:#fff;stroke-width:15}.alca.tras{stroke:color-mix(in srgb,var(--a) 34%,#fff)}
+.fundo{fill:color-mix(in srgb,var(--a) 46%,#fff)}.pele{fill:#fff}.sombra{fill:color-mix(in srgb,var(--a) 20%,#fff)}
+.nanq{fill:var(--ink)}.brilho{fill:#fff}.boca{fill:var(--ink);stroke:var(--ink);stroke-width:8;stroke-linejoin:round}.lingua{fill:#ff7088}
+.olhar,.fala-b,.brilho{transition:transform .16s var(--out)}
+.viva{transform-origin:120px 245px;animation:respira 3.4s ease-in-out infinite}@keyframes respira{50%{transform:scale(1.016,.984)}}
+.olho{transform-box:fill-box;transform-origin:50% 62%;animation:pisca 5.6s infinite}@keyframes pisca{0%,42%,46%,91.500%,94%,96.500%,100%{transform:scaleY(1)}44%,92.800%,95.200%{transform:scaleY(.07)}}
+[data-h=feliz] .olho,[data-h=sono] .olho{animation:none}[data-h=tonta] .olho{animation:roda-o .8s linear infinite}[data-h=tonta] .olho+.olho{animation-delay:-.4s}
+@keyframes roda-o{0%,100%{transform:translate(6px,0)}12.500%{transform:translate(4.200px,4.200px)}25%{transform:translate(0,6px)}37.500%{transform:translate(-4.200px,4.200px)}50%{transform:translate(-6px,0)}62.500%{transform:translate(-4.200px,-4.200px)}75%{transform:translate(0,-6px)}87.500%{transform:translate(4.200px,-4.200px)}}
+[data-h=pensando] .viva{animation:balanca 1.3s ease-in-out infinite}@keyframes balanca{0%,100%{transform:rotate(-3.500deg)}50%{transform:rotate(3.500deg)}}
+[data-h=tonta] .viva{animation:balanca .7s ease-in-out infinite}[data-h=sono] .viva{animation:respira 5s ease-in-out infinite}
+.fora .viva,.fora .olho{animation-play-state:paused}
+.voo{position:fixed;left:0;top:0;z-index:80;pointer-events:none;will-change:transform}.voo svg{display:block;width:100%;height:100%}
+
+/* ---------- abas ---------- */
+.abas{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.aba-fila{display:flex;padding:7px}.aba-fila>*{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;font-weight:600;font-size:14px;line-height:1.1;position:relative;border-radius:18px}
+#passos .aba-fila{padding:7px 0}#passos .aba-fila>*{font-size:17px;font-weight:700}
+.aba-fila a{text-decoration:none}.aba-fila.cima{position:absolute;inset:0;background:var(--ink);color:#fff;pointer-events:none;border-radius:24px}
+.aba-fila .ic{transition:transform .2s var(--out)}.aba-fila>button:active .ic,.aba-fila>button:active>span{transform:scale(.88)}.aba-fila>button>span{transition:transform .2s var(--out)}
+.aba-alca{position:absolute;left:0;top:0;width:100%;height:1px;overflow:visible;pointer-events:none}.aba-alca path{fill:none;stroke:var(--ink);stroke-width:6}
+.selo{position:absolute;top:2px;left:calc(50% + 6px);min-width:20px;height:20px;border-radius:99px;background:var(--pop);color:var(--ink);font:800 13px/20px Gabarito,sans-serif;text-align:center;padding:0 5px;display:none}.selo.tem{display:block}
+.on .pt path{animation:pt .42s var(--out) backwards}.on .pt path:nth-child(2){animation-delay:.07s}.on .pt path:nth-child(3){animation-delay:.14s}@keyframes pt{0%{transform:translateY(0)}45%{transform:translateY(-4px)}}
+.on .li{transform-origin:9px 0;animation:li .34s var(--out) backwards}.on .li:nth-child(3){animation-delay:.06s}.on .li:nth-child(4){animation-delay:.12s}@keyframes li{0%{transform:scaleX(.3)}}
+.on .lz{animation:lz .5s var(--io)}@keyframes lz{0%{transform:translateY(0)}35%{transform:translateY(-5px)}75%{transform:translateY(5px)}}
+.on .gr{stroke-dasharray:1;animation:gr .46s var(--out)}@keyframes gr{0%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+
+/* ---------- app ---------- */
+.app{position:relative;height:100%;display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:40px;overflow:hidden;isolation:isolate;font-size:16px;line-height:1.4}
+.ap-topo{flex:none;height:172px;position:relative;background:var(--a);box-shadow:0 32px 0 var(--a);transition:background-color .35s,box-shadow .35s;color:var(--on);padding:30px 20px 0}.ap-txt{width:calc(100% - 134px)}
+.ap-topo h3{font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.02em}.ap-topo p{margin-top:7px;line-height:1.3;font-size:16px}
+.ap-sac{position:absolute!important;right:14px;bottom:-9px;width:126px;z-index:3}
+.ap-folha{flex:1;min-height:0;z-index:1;background:#fff;border-radius:28px 28px 0 0;position:relative}
+.tela{position:absolute;inset:0;display:flex;flex-direction:column;visibility:hidden}.tela.on{visibility:visible}
+.rol{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:auto;padding:22px 16px 10px;scrollbar-width:none}.rol-c{flex:1;min-height:0;position:relative;display:flex;flex-direction:column}body:not(.modo-app) .fone:not(.vivo) .rol{overflow-y:hidden}
+.desce{position:absolute;right:calc(50% - 22px);bottom:8px;box-shadow:0 0 0 4px #fff;width:44px;height:44px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;z-index:3;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .18s,transform .18s var(--out),visibility 0s .18s}.desce .ic{width:21px;height:21px}.tela.on .tem-mais+.desce{opacity:1;visibility:visible;transform:none;transition-delay:0s}.desce:active{transform:scale(.94)}#t-conversa .tem-mais:has(.msg:last-child .c-pe .bt)+.desce{right:32px;bottom:15px;box-shadow:none}#t-conversa .tem-mais .msg:last-child .c-pe .bt{width:calc(100% - 52px)}
+.rol::-webkit-scrollbar,.esc::-webkit-scrollbar{display:none}
+#ap-log{display:flex;flex-direction:column;gap:9px}
+.msg{background:var(--tint);padding:11px 16px;border-radius:20px 20px 20px 6px;max-width:86%;width:fit-content;transform-origin:0 100%;overflow-wrap:anywhere}.msg.eu{background:var(--ink);color:#fff;align-self:flex-end;border-radius:20px 20px 6px 20px;transform-origin:100% 100%}
+.msg.com{width:100%;max-width:100%;padding:16px;border-radius:24px;--ln:46px}.msg h3{font-size:20px}.msg .c-l li{gap:10px}.msg .c-l li>svg{background:#fff}.msg .c-l b{font-size:16px}.msg .c-l i{font-size:13px}.msg .c-meta{font-size:15px}.msg .c-pe{flex-direction:column;align-items:stretch}.msg .c-pe:has(.bt){position:sticky;bottom:-10px;z-index:2;margin:8px -16px -16px;padding:8px 16px 14px;background:var(--tint);border-radius:0 0 24px 24px}body:not(.modo-app) .msg .c-pe:has(.bt) p{display:none}.msg .c-pe:has(.fio){flex-direction:row;align-items:center}.msg .graf .ar{fill:#fff}
+.it-n em{font-style:normal;background:var(--pop);color:var(--ink);border-radius:6px;padding:0 6px;font-size:14px}.msg .fio{padding:0}
+.pts{display:flex;gap:5px;padding:16px}.pts i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pts 1s infinite}.pts i:nth-child(2){animation-delay:.14s}.pts i:nth-child(3){animation-delay:.28s}@keyframes pts{35%{transform:translateY(-6px)}70%{transform:none}}
+.dica{display:flex;gap:12px;align-items:center;background:var(--pop);border-radius:22px;padding:13px 15px;margin-bottom:12px}.dica>svg{width:50px;flex:none}.dica b{display:block;line-height:1.2}.fila{display:flex;align-items:center;margin-top:8px;flex-wrap:wrap}
+/* duas colunas: as quatro cabem inteiras. Depois que a conversa começa ficam duas, para sobrar tela para a resposta */
+.sug{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px 6px;flex:none}.sug button{min-width:0;min-height:44px;padding:3px 10px;border:2px solid var(--ink);border-radius:22px;font-weight:600;font-size:15px;line-height:1.12;text-wrap:balance;transition:transform .16s var(--out)}.papeou .sug button:nth-child(n+3){display:none}.sug button:active{transform:scale(.96)}
+/* a mesma caixa de mensagem da página, em claro */
+#ap-f{--c1:var(--tint);--c2:var(--tint);--c3:var(--c4);width:auto;height:104px;margin:4px 12px 10px}#ap-f .cx-f{border-radius:26px}#ap-f .cx-t{left:18px;top:15px;width:calc(100% - 36px);height:1.350em;font-size:17px;caret-color:var(--ink)}
+#ap-f .cx-m{left:6px;bottom:6px;width:44px;height:44px}#ap-f .cx-m .ic{width:23px;height:23px}#ap-f .cx-r{left:52px;bottom:6px;line-height:44px;font-size:16px}#ap-f .manda{right:6px;bottom:6px;width:44px;height:44px;background:var(--ink);color:#fff}#ap-f.tem .manda{background:var(--pop);color:var(--ink)}
+/* no telefone da página sobra mais tela para a conversa: topo menor e, depois da primeira mensagem, caixa de uma linha */
+body:not(.modo-app) .ap-topo{height:132px;padding-top:24px}body:not(.modo-app) .ap-sac{width:108px}body:not(.modo-app) .papeou #ap-f{height:56px}body:not(.modo-app) .papeou #ap-f .cx-r{display:none}body:not(.modo-app) .papeou #ap-f .cx-t{left:52px;top:17px;width:calc(100% - 108px)}
+#ap-f:focus-within .cx-f{box-shadow:inset 0 0 0 2px var(--ink)}
+#ap-abas{flex:none;background:#fff;border-top:2px solid var(--tint);z-index:2;padding-bottom:4px}#ap-abas .aba-fila{padding:6px 8px}#ap-abas .cima{bottom:4px;border-radius:0}
+.pe{flex:none;padding:8px 16px 14px;text-align:center}.pe .bt{width:100%}.pe p{margin-bottom:8px;font-weight:600}
+.rol h4{font-size:15px;font-weight:700;margin:14px 2px 2px}.rol h4:first-child{margin-top:0}
+.it{display:flex;align-items:center;border-bottom:2px solid var(--tint)}.it-m{flex:1;display:flex;align-items:center;gap:11px;min-height:56px;text-align:left}.it-m>svg{width:40px;flex:none;transition:opacity .2s}.it-n{flex:1;font-weight:600;line-height:1.15;overflow-wrap:anywhere}.it-m b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}.it-x{width:40px;height:44px;display:grid;place-items:center;flex:none}.it-x .ic{width:18px;opacity:.6}
+.ck{width:28px;height:28px;flex:none;border-radius:50%;border:3px solid var(--ink);display:grid;place-items:center;transition:background-color .16s,transform .3s var(--out)}.ck .ic{width:17px;stroke-width:4.500;color:var(--pop)}.ck path{stroke-dasharray:22;stroke-dashoffset:22;transition:stroke-dashoffset .22s var(--out)}.it-m:active .ck{transform:scale(.84)}
+.foi .ck{background:var(--ink)}.foi .ck path{stroke-dashoffset:0}.foi .it-n{text-decoration:line-through}.foi .it-m>svg{opacity:.35}
+.nada{font-weight:600;padding:8px 6px 6px;text-wrap:balance}.mais{display:flex;flex-wrap:wrap;gap:8px;padding:8px 0}.mais button{display:flex;align-items:center;gap:7px;min-height:44px;background:var(--tint);border-radius:99px;padding:0 15px 0 7px;font-weight:600;font-size:15px;transition:transform .16s var(--out)}.mais button:active{transform:scale(.95)}.mais svg{width:32px;height:32px}
+.mesa{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:var(--b);border-radius:28px 28px 0 0;padding:18px 24px}
+.papel{background:#fff;width:min(268px,100%);padding:18px 16px 28px;transform:rotate(-2deg);position:relative;font-size:15px;font-variant-numeric:tabular-nums;overflow:hidden;clip-path:polygon(0 0,100% 0,100% 97%,93.75% 100%,87.5% 97%,81.25% 100%,75% 97%,68.75% 100%,62.5% 97%,56.25% 100%,50% 97%,43.75% 100%,37.5% 97%,31.25% 100%,25% 97%,18.75% 100%,12.5% 97%,6.25% 100%,0 97%)}
+.papel>b{display:block;text-align:center;margin-bottom:8px}.ln-n{display:flex;justify-content:space-between;gap:10px;padding:7px 5px;border-radius:6px;transition:background-color .2s}.ln-n.ok{background:var(--pop)}.tot{font-weight:800}
+.luz{position:absolute;inset:0 0 auto;height:54px;opacity:0;background:linear-gradient(transparent,color-mix(in srgb,var(--pop) 80%,transparent));border-bottom:4px solid var(--a)}
+#t-nota .pe{padding-top:12px}
+.esc{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:20px 16px 4px;flex:none}.esc button{flex:none;width:58px;height:58px;border-radius:18px;padding:8px;background:var(--tint);transition:background-color .2s,transform .16s var(--out)}.esc button:active{transform:scale(.93)}.esc [aria-pressed=true]{background:var(--ink)}.esc svg{display:block}
+#ap-gr{padding-top:8px}.graf{display:block;width:100%;overflow:visible}.graf text{font:600 14px Gabarito,sans-serif;fill:var(--ink);text-anchor:middle}.graf .ar{fill:var(--tint);animation:surge .4s}.graf polyline{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;animation:gr .6s var(--out)}.graf circle{fill:#fff;stroke:var(--ink);stroke-width:4}.graf .u{fill:var(--pop)}.pn{animation:surge .24s calc(var(--i)*110ms) backwards}@keyframes surge{0%{opacity:0}}
+.prox{background:var(--pop);border-radius:22px;padding:15px 16px;margin-top:8px}.prox>b{font-size:23px;font-weight:800;line-height:1.1}.prox .bt{width:100%;margin-top:11px}.ja{font-weight:700;margin-top:6px}
+.aviso{position:absolute;z-index:9;left:10px;right:10px;top:12px;background:#fff;border-radius:24px;padding:12px;display:flex;gap:11px;align-items:center;line-height:1.25;visibility:hidden;transform:translateY(-150%);transition:transform .45s var(--gav),visibility 0s .45s;box-shadow:0 14px 34px color-mix(in srgb,var(--ink) 34%,transparent)}.aviso.on{visibility:visible;transform:none;transition-delay:0s}.aviso p{flex:1;font-size:15px}.aviso b{display:block}.av-i{width:50px;flex:none;background:var(--tint);border-radius:14px;padding:6px}
+@container (max-height:640px){#ap-f{height:56px}#ap-f .cx-r{display:none}#ap-f .cx-t{left:52px;top:17px;width:calc(100% - 108px)}.ap-topo,body:not(.modo-app) .ap-topo{height:112px;padding-top:18px}.ap-topo h3{font-size:26px}.ap-topo p{font-size:15px;margin-top:4px}.ap-sac,body:not(.modo-app) .ap-sac{width:98px}.rol{padding-top:16px}.dica{padding:10px 13px}.mesa{padding:10px 24px}.ln-n{padding:4px 5px}.papel{padding:12px 14px 22px}.esc{padding-top:16px}}
+
+/* app em tela cheia */
+/* telefone baixinho (celular com a barra do navegador aberta): o app inteiro encolhe junto, sem cortar nada */
+@container (max-height:560px){.app{zoom:.88}.graf{max-height:128px}.prox{padding:12px 16px}body:not(.modo-app) .prox p:not(.ja){display:none}}
+@container (max-height:430px){.app{zoom:.78}.papel{zoom:.82}.ap-topo p{display:none}.ap-topo,body:not(.modo-app) .ap-topo{height:104px;padding-top:16px}.ap-topo h3{font-size:24px}.ap-sac,body:not(.modo-app) .ap-sac{width:88px}.graf{max-height:118px}body:not(.modo-app) .prox{display:none}}
+@container (max-height:500px){.sug button:nth-child(n+3){display:none}}
+@container (max-height:320px){.app{zoom:.7}}
+html:has(.modo-app){overflow:hidden}.modo-app .topo{display:none}.modo-app .palco{z-index:60}
+.modo-app .palco .fone{transform:none!important;position:fixed;inset:0;z-index:60;width:auto;height:auto;max-height:none;min-width:0;border-radius:0;padding:0;background:var(--b)!important;display:grid;place-items:center}
+.modo-app #app-aqui{width:100%;height:100%}.modo-app .app{border-radius:0;zoom:1}.modo-app .volta{display:block;position:absolute;z-index:5;top:8px;left:20px;color:var(--on);font-weight:600;font-size:15px;min-height:36px;text-decoration:underline;text-underline-offset:3px}
+.modo-app .ap-topo{height:190px;padding-top:50px}
+@media(min-width:620px){.modo-app #app-aqui{width:420px;height:min(860px,100% - 48px)}.modo-app .app{border-radius:40px}.modo-app .volta{top:22px;left:26px;color:#fff;font-size:17px}.modo-app .ap-topo{height:172px;padding-top:30px}}
+.ob{position:fixed;inset:0;z-index:70;background:var(--a);color:var(--on);display:grid;place-items:center;overflow:auto;padding:24px;transition:background-color .35s}.ob-c{text-align:center;display:grid;justify-items:center;gap:12px;width:min(400px,100%)}.ob #os{width:min(220px,30svh)}.ob h2{font-size:38px;margin-top:8px}.ob .bt{width:100%;margin-top:14px;background:var(--ink);color:#fff}
+.fs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.fs button{width:60px;height:60px;border-radius:50%;padding:7px;transition:transform .2s var(--out),background-color .2s}.fs svg{display:block}.fs button:active{transform:scale(.9)}.fs [aria-pressed=true]{background:var(--ink)}
+
+
+.viajando:not(.modo-app) #ap-sac{visibility:hidden}
+.cara .olho{animation:none}

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-f="mirtilo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sacoly, a sacola que lembra do mercado por você</title>
+<meta name="description" content="Sacoly é a sacola que lembra do mercado por você. Conta o que acabou e ele cuida da lista, do preço e do aviso.">
+<link rel="canonical" href="https://sacoly.vercel.app/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://sacoly.vercel.app/">
+<meta property="og:title" content="Sacoly"><meta property="og:description" content="A sacola que lembra do mercado por você.">
+<meta property="og:image" content="https://sacoly.vercel.app/img/capa.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Sacoly, a sacola de mercado que é mascote e assistente de compras">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="img/icone.png">
+<meta name="theme-color" content="#3355ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%233355ff'/%3E%3Cpath d='M21 25C18 7 46 7 43 25' fill='none' stroke='%23fff' stroke-width='5'/%3E%3Cpath d='M15 24h34l4 25q1 8-7 8H18q-8 0-7-8z' fill='%23fff'/%3E%3Cpath transform='translate(3.2 3.200) scale(.9)' d='M18.8 43.1C17.9 34.1 19.8 31.7 22.5 31.4C25.2 31.2 27.6 33.1 28.5 42.1C28.8 44.4 26.7 46.5 24.8 46.7C24.3 46.7 23.9 46.8 23.4 46.8C21.5 47.0 19.0 45.4 18.8 43.1ZM35.5 42.1C36.4 33.1 38.8 31.2 41.5 31.4C44.2 31.7 46.1 34.1 45.2 43.1C45.0 45.4 42.5 47.0 40.6 46.8C40.1 46.8 39.7 46.7 39.2 46.7C37.3 46.5 35.2 44.4 35.5 42.1Z' fill='%230c1240'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400..900&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="pula" href="#papo">Pular para o conteúdo</a>
+
+<!-- o topo é um toldo de feira: recolhe quando a página desce e abre quando ela sobe -->
+<header class="toldo" id="topo">
+  <div class="t-faixa">
+    <a class="marca" href="#inicio" aria-label="Sacoly, início"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 26C16 4 48 4 44 26" fill="none" stroke="currentColor" stroke-width="6"/><path d="M13 24h38l5 27q1 9-8 9H16q-9 0-8-9z" fill="currentColor"/><path class="mo" d="M18.8 43.1C17.9 34.1 19.8 31.7 22.5 31.4C25.2 31.2 27.6 33.1 28.5 42.1C28.8 44.4 26.7 46.5 24.8 46.7C24.3 46.7 23.9 46.8 23.4 46.8C21.5 47.0 19.0 45.4 18.8 43.1ZM35.5 42.1C36.4 33.1 38.8 31.2 41.5 31.4C44.2 31.7 46.1 34.1 45.2 43.1C45.0 45.4 42.5 47.0 40.6 46.8C40.1 46.8 39.7 46.7 39.2 46.7C37.3 46.5 35.2 44.4 35.5 42.1Z"/></svg>sacoly</a>
+    <a class="bt" href="#app">Abrir o app</a>
+  </div>
+  <div class="t-franja" aria-hidden="true"><i id="franja"></i></div>
+</header>
+<nav id="guia" aria-label="Principal"></nav>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="h-fundo" id="h-fundo" aria-hidden="true"></div>
+  <div class="hero-g">
+    <div class="hero-t">
+      <h1><span class="lin"><span>Oi, eu sou</span></span> <span class="lin"><span>o Sacoly.</span></span></h1>
+      <p>Me conta o que acabou em casa. Eu cuido da lista, lembro o preço e aviso antes de faltar.</p>
+      <form class="fala" id="hf">
+        <input id="hi" type="text" aria-label="O que acabou aí?" placeholder="acabou o café e a ração" autocomplete="off" maxlength="120" enterkeyhint="send">
+        <button class="manda" aria-label="Colocar na sacola"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      </form>
+    </div>
+    <div class="cena"><p class="bolha" id="hb" role="status">Joga alguma coisa aqui dentro!</p><div class="doca" data-doca="hero"></div><div class="caixote" aria-hidden="true"><i></i><i></i><i></i></div></div>
+  </div>
+  <div class="balcao">
+    <div class="gondola"><div class="fileira" id="prat"></div></div>
+    <div class="conta"><p id="hl" aria-live="polite"></p><b id="ht">R$ 0,00</b><button type="button" class="fio" id="hz">Esvaziar</button></div>
+  </div>
+</section>
+
+<section class="est" id="esteira">
+  <div class="larg est-t"><h2 class="cai">Ele conhece <span id="nk">37</span> produtos pelo nome.</h2><p>O que ele não conhece, embrulha, escreve a inicial e anota igual. Toca em qualquer um da esteira.</p></div>
+  <div class="est-c">
+    <div class="doca" data-doca="esteira"></div>
+    <div class="belt" id="belt" role="group" aria-label="Produtos na esteira"><div class="fita" id="fita"></div></div>
+    <div class="lona" aria-hidden="true"><i id="lona"></i></div>
+    <div class="rolos" id="rolos" aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- a conversa: a rolagem escreve o pedido, manda e abre a resposta. Quem toca na caixa assume o controle -->
+<section class="papo" id="papo">
+  <div class="p-palco" id="pp" data-preso data-f="0">
+    <div class="p-ini">
+      <h2 id="p-h">Fala do seu jeito.</h2>
+      <div class="doca" data-doca="papo"></div>
+      <form class="cx" id="pf"></form>
+      <div class="p-sug" id="p-sug" role="group" aria-label="Exemplos de pedido"></div>
+    </div>
+    <div class="p-fim" id="p-fim">
+      <div class="p-alto"><div class="doca" data-doca="papo2"></div><p class="p-eu" id="p-eu"></p></div>
+      <div class="p-res" id="p-res"><div class="p-pts" aria-hidden="true"><i></i><i></i><i></i></div><div class="p-cart" id="p-cart" aria-live="polite"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="demo" id="como">
+  <div class="palco" id="palco" data-c="0" data-preso>
+    <div class="cores" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="leg">
+      <div class="legs" id="legs">
+        <div><h2>Mostra a nota.</h2><p>Ele lê os preços, confere se a soma bate e guarda. Você só diz se tá certo.</p></div>
+        <div><h2>Ele lembra quanto era.</h2><p>O café foi de R$ 26,90 para R$ 30,90. Subiu R$ 4,00, e ele leva isso pro lado pessoal.</p></div>
+        <div><h2>E avisa antes de faltar.</h2><p>Pelo ritmo das compras, ele sabe o que tá no fim e pergunta se coloca na lista.</p></div>
+      </div>
+      <div id="passos" role="group" aria-label="Partes da demonstração"></div>
+      <p class="mi">Pode mexer. Preços e mercado são exemplos.</p>
+    </div>
+    <div class="props" id="props" aria-hidden="true"></div>
+    <div class="fone" id="fone"><button type="button" class="volta" id="volta">Voltar pro site</button><div id="app-aqui"></div></div>
+  </div>
+</section>
+
+<section class="merc" id="mercado">
+  <div class="m-palco" id="mp" data-preso>
+    <div class="m-fundo" id="m-fundo" aria-hidden="true"></div>
+    <div class="m-mundo" id="mm">
+      <div class="m-abre"><h2>A lista vem separada por corredor.</h2><p>Fruta perto de fruta, limpeza perto de limpeza. Você passa uma vez só em cada um.</p></div>
+    </div>
+    <div class="comanda" id="comanda"></div>
+    <p class="bolha" id="cb" aria-hidden="true">Bora?</p>
+    <div class="doca" data-doca="mercado"></div>
+  </div>
+</section>
+
+<section class="desp" id="despensa">
+  <div class="larg desp-g">
+    <div class="desp-t"><h2 class="cai">Arrasta os dias e vê a despensa acabar.</h2><p>Cada compra ensina quanto as coisas duram na sua casa. Um dia antes de faltar, ele já guardou na sacola.</p>
+      <div class="regua"><label for="dia" id="dl">Hoje</label><input type="range" id="dia" min="0" max="12" value="0" step="1"><span aria-hidden="true">12 dias</span></div>
+    </div>
+    <div class="arm" id="arm">
+      <div class="arm-c"><p class="bolha" id="dt" aria-live="polite"></p><div class="doca" data-doca="despensa"></div></div>
+      <div class="armario"><div class="potes" id="potes"></div><i class="porta e" id="pe"></i><i class="porta d" id="pd"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="quem" id="quem">
+  <div class="larg quem-g">
+    <div class="quem-s"><i class="bola" id="bola" aria-hidden="true"></i><div class="doca" data-doca="quem"></div><p>Aperta, puxa, sacode.</p></div>
+    <div class="quem-t"><h2 class="cai">Uma sacolinha de mercado que resolveu trabalhar.</h2>
+      <p>O Sacoly guarda tudo e não esquece nada. É bravo com preço alto e um doce com quem esqueceu a lista em casa.</p>
+      <div class="caras" id="caras" role="group" aria-label="Humores do Sacoly"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sab" id="sabores">
+  <div class="larg"><h2 class="cai">Cinco sabores. Escolhe o seu.</h2><p>A cor muda no app e no site inteiro, na hora.</p></div>
+  <div class="sab-c"><div class="doca" data-doca="sabores"></div></div>
+  <div class="fs" id="fs" role="group" aria-label="Sabores"></div>
+</section>
+
+<section class="gel" id="geladeira">
+  <div class="larg gel-g">
+    <div class="gel-t"><h2 class="cai">Os combinados ficam na porta da geladeira.</h2><p>Puxa os bilhetes, eles tão presos só pelo ímã.</p></div>
+    <div class="gel-c">
+      <div class="gel-s"><p class="bolha" id="gb" aria-hidden="true">Combinado é combinado.</p><div class="doca" data-doca="geladeira"></div></div>
+      <div class="porta-g" id="porta-g"><i class="puxa" aria-hidden="true"></i><ul id="bil"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="fim" id="fim">
+  <svg class="h-luz" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M40 0H60L82 100H18Z"/><path d="M4 0H16L6 100H-24Z"/><path d="M84 0H96L124 100H94Z"/></svg>
+  <div class="larg"><h2 class="cai">Quer ser dos primeiros?</h2><p>O app de verdade está a caminho. Deixa seu e-mail que eu te chamo quando o beta abrir.</p>
+    <div class="beta" id="beta">
+      <form id="bf" novalidate>
+        <label class="lido" for="be">Seu e-mail</label>
+        <input id="be" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="send" maxlength="254" placeholder="voce@email.com" aria-describedby="bm">
+        <input class="mel" id="bs" name="site" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button class="bt" type="submit" id="bb">Quero entrar</button>
+      </form>
+      <div class="b-ok" id="bo" tabindex="-1" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg><b>Você tá na lista!</b></div>
+      <p class="b-m" id="bm" role="status">Só uso pra te avisar do beta.</p>
+    </div>
+    <a class="fio" href="#app">Enquanto isso, testa o app</a>
+  </div>
+  <div class="gigante"><div class="doca" data-doca="fim"></div></div>
+  <div class="chuva" id="chuva" aria-hidden="true"></div>
+</section>
+</main>
+
+<footer><div class="larg">
+  <a class="marca" href="#inicio" aria-label="Sacoly, voltar ao início"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M20 26C16 4 48 4 44 26" fill="none" stroke="currentColor" stroke-width="6"/><path d="M13 24h38l5 27q1 9-8 9H16q-9 0-8-9z" fill="currentColor"/><path class="mo" d="M18.8 43.1C17.9 34.1 19.8 31.7 22.5 31.4C25.2 31.2 27.6 33.1 28.5 42.1C28.8 44.4 26.7 46.5 24.8 46.7C24.3 46.7 23.9 46.8 23.4 46.8C21.5 47.0 19.0 45.4 18.8 43.1ZM35.5 42.1C36.4 33.1 38.8 31.2 41.5 31.4C44.2 31.7 46.1 34.1 45.2 43.1C45.0 45.4 42.5 47.0 40.6 46.8C40.1 46.8 39.7 46.7 39.2 46.7C37.3 46.5 35.2 44.4 35.5 42.1Z"/></svg>sacoly</a>
+  <nav aria-label="Rodapé"><a href="#papo">Como funciona</a><a href="#mercado">No mercado</a><a href="#despensa">Despensa</a><a href="#quem">Quem é ele</a></nav>
+  <a class="sobe" href="#inicio" aria-label="Voltar ao topo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+  <p>Versão de teste. Preços, datas e mercado são exemplos.</p>
+</div></footer>
+
+<!-- só existe um Sacoly: ele viaja por cima da página, de doca em doca -->
+<div class="ceu"><div class="viaja pousada" id="viaja"><i class="v-sombra"></i><div id="vi"></div></div></div>
+
+<div class="ob" id="ob" hidden><div class="ob-c" role="dialog" aria-modal="true" aria-labelledby="ob-h"><div id="os"></div><h2 id="ob-h">Escolhe meu sabor</h2><p>Dá pra trocar depois.</p><div class="fs" id="of"></div><button type="button" class="bt grande" id="oc">Começar</button></div></div>
+
+<script src="js/lenis.min.js"></script>
+<script src="js/produtos.js"></script>
+<script src="js/rosto.js"></script>
+<script src="js/sacola.js"></script>
+<script src="js/conversa.js"></script>
+<script src="js/app.js"></script>
+<script src="js/rolagem.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
