@@ -43,6 +43,10 @@ Depois abra `http://localhost:4173`. Assim tudo funciona, menos o envio da lista
 
 Para a lista beta funcionar, o projeto precisa estar na [Vercel](https://vercel.com) com um Blob store privado conectado. A credencial vem da própria Vercel e não fica no código.
 
+## Publicar
+
+Cada envio para a `main` publica o site sozinho na Vercel.
+
 ## Créditos
 
 Rolagem suave nos navegadores sem animação por rolagem: [Lenis](https://github.com/darkroomengineering/lenis), licença MIT em `js/lenis.LICENSE.txt`. Fonte: [Gabarito](https://fonts.google.com/specimen/Gabarito).
